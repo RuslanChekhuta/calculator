@@ -109,3 +109,8 @@ button {
 .equals:hover {
   background-color: #15803d;
 }
+
+.decimal:disabled {
+  background: none;
+  cursor: not-allowed;
+}
