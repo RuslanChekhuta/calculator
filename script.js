@@ -1,59 +1,35 @@
+// 1. Состояние калькулятора
 let firstNumber = "0";
 let operator = null;
 let secondNumber = null;
 let isResultDisplayed = false;
 
-const digitButtons = document.querySelectorAll(".digit");
+// 2. Элементы интерфейса (DOM)
 const display = document.querySelector(".display");
+const digitButtons = document.querySelectorAll(".digit");
 const operatorButtons = document.querySelectorAll(".operator");
 const equalsButton = document.querySelector(".equals");
 const clearButton = document.querySelector(".clear");
+const decimalButton = document.querySelector(".decimal");
 
-function appendDigit(event) {
-  const digitValue = event.target.dataset.calc;
-  if (digitValue === ".") return;
-  if (!operator) {
-    if (firstNumber === "0" || isResultDisplayed) {
-      firstNumber = "";
-      isResultDisplayed = false;
-    }
-    firstNumber += digitValue;
-    updateDisplay(firstNumber);
-  } else {
-    if (secondNumber === "0" || secondNumber === null) {
-      secondNumber = "";
-    }
-    secondNumber += digitValue;
-    updateDisplay(secondNumber);
-  }
+// 3. Математические операции
+function add(a, b) {
+  return a + b;
 }
 
-function updateDisplay(currNum) {
-  display.textContent = currNum;
+function subtract(a, b) {
+  return a - b;
 }
 
-function handleOperator(event) {
-  const canContinue = handleEquals();
-  if (!canContinue) return;
-  operator = event.target.dataset.calc;
-  isResultDisplayed = false;
+function multiply(a, b) {
+  return a * b;
 }
 
-digitButtons.forEach((button) => {
-  button.addEventListener("click", appendDigit);
-});
+function divide(a, b) {
+  return a / b;
+}
 
-operatorButtons.forEach((button) => {
-  button.addEventListener("click", handleOperator);
-});
-
-equalsButton.addEventListener("click", handleEquals);
-
-const add = (a, b) => a + b;
-const subtract = (a, b) => a - b;
-const multiply = (a, b) => a * b;
-const divide = (a, b) => a / b;
-const operate = (operation, num1, num2) => {
+function operate(operation, num1, num2) {
   switch (operation) {
     case "+":
       return add(num1, num2);
@@ -64,22 +40,82 @@ const operate = (operation, num1, num2) => {
     case "/":
       return divide(num1, num2);
   }
-};
+}
+
+// 4. Управление интерфейсом
+function updateDisplay(currNum) {
+  display.textContent = currNum;
+}
+
+function updateDecimalButton() {
+  if (isResultDisplayed) {
+    decimalButton.disabled = false;
+    return;
+  }
+
+  if (!operator) {
+    decimalButton.disabled = firstNumber.includes(".");
+  } else if (secondNumber === null) {
+    decimalButton.disabled = false;
+  } else {
+    decimalButton.disabled = secondNumber.includes(".");
+  }
+}
+
+// 5. Обработчики событий
+function appendDigit(event) {
+  const digitValue = event.target.dataset.calc;
+
+  if (!operator) {
+    if (firstNumber === "0" || isResultDisplayed) {
+      firstNumber = digitValue === "." ? "0" : "";
+      isResultDisplayed = false;
+    }
+    if (firstNumber.includes(".") && digitValue === ".") return;
+
+    firstNumber += digitValue;
+    updateDisplay(firstNumber);
+  } else {
+    if (secondNumber === "0" || secondNumber === null) {
+      secondNumber = digitValue === "." ? "0" : "";
+    }
+    if (secondNumber.includes(".") && digitValue === ".") return;
+
+    secondNumber += digitValue;
+    updateDisplay(secondNumber);
+  }
+
+  updateDecimalButton();
+}
+
+function handleOperator(event) {
+  const canContinue = handleEquals();
+  if (!canContinue) return;
+
+  operator = event.target.dataset.calc;
+  isResultDisplayed = false;
+  updateDecimalButton();
+}
 
 function handleEquals() {
   if (!firstNumber || !operator || !secondNumber) return true;
+
   if (operator === "/" && Number(secondNumber) === 0) {
     handleClear();
     updateDisplay("Nice try!");
     return false;
   }
+
   const result = operate(operator, Number(firstNumber), Number(secondNumber));
   const fResult = Math.round(result * 1e6) / 1e6;
+
   updateDisplay(fResult);
   firstNumber = String(result);
   operator = null;
   secondNumber = null;
   isResultDisplayed = true;
+  updateDecimalButton();
+
   return true;
 }
 
@@ -87,8 +123,20 @@ function handleClear() {
   firstNumber = "0";
   operator = null;
   secondNumber = null;
-  updateDisplay("0");
   isResultDisplayed = false;
+
+  updateDisplay("0");
+  updateDecimalButton();
 }
 
+// 6. Привязка событий к кнопкам
+digitButtons.forEach((button) => {
+  button.addEventListener("click", appendDigit);
+});
+
+operatorButtons.forEach((button) => {
+  button.addEventListener("click", handleOperator);
+});
+
+equalsButton.addEventListener("click", handleEquals);
 clearButton.addEventListener("click", handleClear);
