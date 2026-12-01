@@ -30,6 +30,14 @@ button {
   flex: 1;
   border-radius: 8px;
   height: 64px;
+  user-select: none;
+  transition:
+    background-color 0.15s ease,
+    transform 0.05s ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
 }
 
 .calculator {
@@ -40,17 +48,22 @@ button {
   padding: 20px;
   background-color: #1e293b;
   border-radius: 20px;
+  box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.25);
 }
 
 .display {
   display: flex;
   justify-content: end;
   align-items: center;
+  text-align: right;
   background-color: #0f172a;
   height: 110px;
   padding: 16px;
   font-size: 40px;
+  line-height: 1.15;
   border-radius: 12px;
+  word-break: break-all;
+  overflow-y: auto;
 }
 
 .buttons {
@@ -111,6 +124,6 @@ button {
 }
 
 .decimal:disabled {
-  background: none;
+  opacity: 0.4;
   cursor: not-allowed;
 }
