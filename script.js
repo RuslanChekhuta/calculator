@@ -79,7 +79,6 @@ function updateDecimalButton() {
 // 5. Обработчики событий
 function appendDigit(event) {
   const digitValue = event.target.dataset.calc;
-  if (event.target.blur) event.target.blur();
 
   if (!operator) {
     if (firstNumber === "0" || isResultDisplayed) {
@@ -106,7 +105,6 @@ function appendDigit(event) {
 }
 
 function handleOperator(event) {
-  if (event.target.blur) event.target.blur();
   const canContinue = handleEquals();
   if (!canContinue) return;
 
@@ -115,8 +113,7 @@ function handleOperator(event) {
   updateDecimalButton();
 }
 
-function handleEquals(event) {
-  if (event && event.target && event.target.blur) event.target.blur();
+function handleEquals() {
   if (!firstNumber || !operator || !secondNumber) return true;
 
   if (operator === "/" && Number(secondNumber) === 0) {
@@ -138,8 +135,7 @@ function handleEquals(event) {
   return true;
 }
 
-function handleClear(event) {
-  if (event && event.target && event.target.blur) event.target.blur();
+function handleClear() {
   firstNumber = "0";
   operator = null;
   secondNumber = null;
@@ -149,8 +145,7 @@ function handleClear(event) {
   updateDecimalButton();
 }
 
-function handleDelete(event) {
-  if (event && event.target && event.target.blur) event.target.blur();
+function handleDelete() {
   if (isResultDisplayed) return;
 
   if (!operator) {
