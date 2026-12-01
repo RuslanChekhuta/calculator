@@ -11,6 +11,7 @@ const operatorButtons = document.querySelectorAll(".operator");
 const equalsButton = document.querySelector(".equals");
 const clearButton = document.querySelector(".clear");
 const decimalButton = document.querySelector(".decimal");
+const deleteButton = document.querySelector(".delete");
 
 // 3. Математические операции
 function add(a, b) {
@@ -129,6 +130,22 @@ function handleClear() {
   updateDecimalButton();
 }
 
+function handleDelete() {
+  if (isResultDisplayed) return;
+
+  if (!operator) {
+    firstNumber = firstNumber.slice(0, -1) || "0";
+
+    updateDisplay(firstNumber);
+  } else {
+    if (secondNumber === null) return;
+
+    secondNumber = secondNumber.slice(0, -1) || "0";
+    updateDisplay(secondNumber);
+  }
+  updateDecimalButton();
+}
+
 // 6. Привязка событий к кнопкам
 digitButtons.forEach((button) => {
   button.addEventListener("click", appendDigit);
@@ -140,3 +157,5 @@ operatorButtons.forEach((button) => {
 
 equalsButton.addEventListener("click", handleEquals);
 clearButton.addEventListener("click", handleClear);
+
+deleteButton.addEventListener("click", handleDelete);
