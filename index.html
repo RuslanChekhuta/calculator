@@ -2,47 +2,52 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Calculator</title>
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
 </head>
 
 <body>
-    <div class="calculator">
-        <div class="display">0</div>
+    <main class="calculator">
+        <div class="display" aria-live="polite">0</div>
+
         <div class="buttons">
             <div class="row">
-                <button type="button" class="clear" data-calc="clear">CLEAR</button>
-                <button type="button" class="delete" data-calc="delete">DELETE</button>
+                <button type="button" class="clear">CLEAR</button>
+                <button type="button" class="delete">DELETE</button>
             </div>
+
             <div class="row">
                 <button type="button" class="digit" data-calc="7">7</button>
                 <button type="button" class="digit" data-calc="8">8</button>
                 <button type="button" class="digit" data-calc="9">9</button>
-                <button type="button" class="operator" data-calc="/">&divide;</button>
+                <button type="button" class="operator" data-calc="/">÷</button>
             </div>
+
             <div class="row">
                 <button type="button" class="digit" data-calc="4">4</button>
                 <button type="button" class="digit" data-calc="5">5</button>
                 <button type="button" class="digit" data-calc="6">6</button>
-                <button type="button" class="operator" data-calc="*">&times;</button>
+                <button type="button" class="operator" data-calc="*">×</button>
             </div>
+
             <div class="row">
                 <button type="button" class="digit" data-calc="1">1</button>
                 <button type="button" class="digit" data-calc="2">2</button>
                 <button type="button" class="digit" data-calc="3">3</button>
-                <button type="button" class="operator" data-calc="-">&minus;</button>
+                <button type="button" class="operator" data-calc="-">−</button>
             </div>
+
             <div class="row">
                 <button type="button" class="digit" data-calc="0">0</button>
-                <button type="button" class="digit decimal" data-calc=".">&period;</button>
-                <button type="button" class="equals" data-calc="=">&equals;</button>
-                <button type="button" class="operator" data-calc="+">&plus;</button>
+                <button type="button" class="digit decimal" data-calc=".">.</button>
+                <button type="button" class="equals">=</button>
+                <button type="button" class="operator" data-calc="+">+</button>
             </div>
         </div>
-    </div>
-    <script src="./script.js"></script>
+    </main>
 </body>
 
 </html>
